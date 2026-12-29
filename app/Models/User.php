@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Employer;
+use App\Models\JobSeekerProfile;
 use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -18,11 +19,14 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-    ];
+     protected $fillable = [
+    'name',
+    'email',
+    'password',
+    'role',
+    'phone',
+    'is_active',
+];
 
     /**
      * The attributes that should be hidden for serialization.
@@ -46,4 +50,13 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function jobSeekerProfile()
+{
+    return $this->hasOne(JobSeekerProfile::class);
+}
+
+public function employer()
+{
+    return $this->hasOne(Employer::class);
+}
 }
