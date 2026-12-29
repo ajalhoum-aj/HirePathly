@@ -15,6 +15,8 @@ Route::get('/dashboard', function () {
         return redirect()->route('job-seeker.dashboard');
     } elseif ($user->role === 'employer') {
         return redirect()->route('employer.dashboard');
+    } elseif ($user->role === 'admin') {
+        return redirect()->route('admin.dashboard');
     }
 
     return view('dashboard');
@@ -23,14 +25,21 @@ Route::get('/dashboard', function () {
 // Job Seeker Routes
 Route::middleware(['auth', 'role:job_seeker'])->prefix('job-seeker')->name('job-seeker.')->group(function () {
     Route::get('/dashboard', function () {
-        return view('dashboard');
+        return view('job-seeker.dashboard');
     })->name('dashboard');
 });
 
 // Employer Routes
 Route::middleware(['auth', 'role:employer'])->prefix('employer')->name('employer.')->group(function () {
     Route::get('/dashboard', function () {
-        return view('dashboard');
+        return view('employer.dashboard');
+    })->name('dashboard');
+});
+
+// Admin Routes
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', function () {
+        return view('admin.dashboard');
     })->name('dashboard');
 });
 
